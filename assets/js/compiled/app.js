@@ -37,6 +37,7 @@
   ];
   const SOURCE_REPO_URL = "https://github.com/isaddiq/BIM2Bot-Lab";
   const AUTHOR_URL = "https://isaddiq.github.io/";
+  const DONATE_URL = "https://buymeacoffee.com/saddiqr97z";
   const SLAB_CLASSES = ["IfcSlab", "IfcSlabStandardCase", "IfcSlabElementedCase", "IfcCovering", "IfcRoof"];
   const uid = () => Math.random().toString(36).slice(2, 9);
   function viewerStateReducer(state, action) {
@@ -261,7 +262,7 @@
       ));
     }));
   }
-  function TopBar({ model, workspace, onWorkspace, onUpload, onLoadSample, onClose, onSearch, onOpenIntel, onOpenHelp, theme, onToggleTheme, searchRef, onHome }) {
+  function TopBar({ model, workspace, onWorkspace, onUpload, onLoadSample, onClose, onSearch, onOpenIntel, onOpenHelp, theme, onToggleTheme, searchRef, onHome, isHome }) {
     const [q, setQ] = useState("");
     const [focused, setFocused] = useState(false);
     const [menu, setMenu] = useState(false);
@@ -316,7 +317,7 @@
     } }), /* @__PURE__ */ React.createElement(IconButton, { icon: theme === "dark" ? Icons.Sun : Icons.Moon, label: theme === "dark" ? "Use light theme" : "Use dark theme", onClick: onToggleTheme }), /* @__PURE__ */ React.createElement(IconButton, { icon: Icons.Help, label: "Shortcuts and help", shortcut: "?", onClick: onOpenHelp }), /* @__PURE__ */ React.createElement("div", { className: "menu-anchor", ref: menuRef }, /* @__PURE__ */ React.createElement(IconButton, { icon: Icons.More, label: "More", "aria-haspopup": "menu", "aria-expanded": menu, onClick: () => setMenu((v) => !v) }), menu && /* @__PURE__ */ React.createElement("div", { className: "menu", role: "menu" }, SAMPLES.map((smp) => /* @__PURE__ */ React.createElement("button", { key: smp.id, type: "button", role: "menuitem", onClick: () => {
       setMenu(false);
       onLoadSample(smp);
-    } }, /* @__PURE__ */ React.createElement(Icons.Cube, { size: 15 }), " Open sample: ", smp.name)), /* @__PURE__ */ React.createElement("div", { className: "menu-sep" }), /* @__PURE__ */ React.createElement("a", { role: "menuitem", href: SOURCE_REPO_URL, target: "_blank", rel: "noopener noreferrer" }, /* @__PURE__ */ React.createElement(Icons.Github, { size: 15 }), " Source code ", /* @__PURE__ */ React.createElement(Icons.External, { size: 12, className: "trail" })), /* @__PURE__ */ React.createElement("a", { role: "menuitem", href: AUTHOR_URL, target: "_blank", rel: "noopener noreferrer" }, /* @__PURE__ */ React.createElement(Icons.Globe, { size: 15 }), " Author ", /* @__PURE__ */ React.createElement(Icons.External, { size: 12, className: "trail" }))))));
+    } }, /* @__PURE__ */ React.createElement(Icons.Cube, { size: 15 }), " Open sample: ", smp.name)), /* @__PURE__ */ React.createElement("div", { className: "menu-sep" }), /* @__PURE__ */ React.createElement("a", { role: "menuitem", href: SOURCE_REPO_URL, target: "_blank", rel: "noopener noreferrer" }, /* @__PURE__ */ React.createElement(Icons.Github, { size: 15 }), " Source code ", /* @__PURE__ */ React.createElement(Icons.External, { size: 12, className: "trail" })), /* @__PURE__ */ React.createElement("a", { role: "menuitem", href: AUTHOR_URL, target: "_blank", rel: "noopener noreferrer" }, /* @__PURE__ */ React.createElement(Icons.Globe, { size: 15 }), " Author ", /* @__PURE__ */ React.createElement(Icons.External, { size: 12, className: "trail" }))))), isHome ? /* @__PURE__ */ React.createElement("a", { className: "btn bmc-btn", href: DONATE_URL, target: "_blank", rel: "noopener noreferrer", title: "Support BIM2Bot Lab on Buy Me a Coffee" }, /* @__PURE__ */ React.createElement(Icons.Coffee, { size: 16 }), " ", /* @__PURE__ */ React.createElement("span", null, "Buy me a coffee")) : /* @__PURE__ */ React.createElement("a", { className: "icon-btn bmc-icon", href: DONATE_URL, target: "_blank", rel: "noopener noreferrer", "aria-label": "Buy me a coffee", title: "Buy me a coffee" }, /* @__PURE__ */ React.createElement(Icons.Coffee, { size: 16 })));
   }
   function NavCubeHost({ viewerRef, ready, theme }) {
     const hostRef = useRef(null);
@@ -1533,6 +1534,7 @@
         onSearch,
         onOpenIntel: () => setModal("intel"),
         onHome: () => setShowHome(true),
+        isHome: !model || showHome,
         onOpenHelp: () => setModal("help"),
         theme,
         onToggleTheme: () => setTheme((t) => t === "dark" ? "light" : "dark"),

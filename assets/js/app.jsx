@@ -41,6 +41,7 @@ const SAMPLES = [
 ];
 const SOURCE_REPO_URL = 'https://github.com/isaddiq/BIM2Bot-Lab';
 const AUTHOR_URL = 'https://isaddiq.github.io/';
+const DONATE_URL = 'https://buymeacoffee.com/saddiqr97z';
 const VISITOR_STATS_URL = 'https://info.flagcounter.com/UsaK';
 
 const SLAB_CLASSES = ['IfcSlab', 'IfcSlabStandardCase', 'IfcSlabElementedCase', 'IfcCovering', 'IfcRoof'];
@@ -291,7 +292,7 @@ function WorkspaceSwitch({ value, onChange, disabled }) {
 // ---------------------------------------------------------------------------
 // Top bar
 // ---------------------------------------------------------------------------
-function TopBar({ model, workspace, onWorkspace, onUpload, onLoadSample, onClose, onSearch, onOpenIntel, onOpenHelp, theme, onToggleTheme, searchRef, onHome }) {
+function TopBar({ model, workspace, onWorkspace, onUpload, onLoadSample, onClose, onSearch, onOpenIntel, onOpenHelp, theme, onToggleTheme, searchRef, onHome, isHome }) {
   const [q, setQ] = useState('');
   const [focused, setFocused] = useState(false);
   const [menu, setMenu] = useState(false);
@@ -377,6 +378,15 @@ function TopBar({ model, workspace, onWorkspace, onUpload, onLoadSample, onClose
           )}
         </div>
       </div>
+      {isHome ? (
+        <a className="btn bmc-btn" href={DONATE_URL} target="_blank" rel="noopener noreferrer" title="Support BIM2Bot Lab on Buy Me a Coffee">
+          <Icons.Coffee size={16} /> <span>Buy me a coffee</span>
+        </a>
+      ) : (
+        <a className="icon-btn bmc-icon" href={DONATE_URL} target="_blank" rel="noopener noreferrer" aria-label="Buy me a coffee" title="Buy me a coffee">
+          <Icons.Coffee size={16} />
+        </a>
+      )}
     </header>
   );
 }
@@ -1676,6 +1686,7 @@ function App() {
         onSearch={onSearch}
         onOpenIntel={() => setModal('intel')}
         onHome={() => setShowHome(true)}
+        isHome={!model || showHome}
         onOpenHelp={() => setModal('help')}
         theme={theme}
         onToggleTheme={() => setTheme(t => (t === 'dark' ? 'light' : 'dark'))}

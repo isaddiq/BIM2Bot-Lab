@@ -248,6 +248,11 @@ body.is-resizing .viewer-wrap { pointer-events: none; }
 .file-meta { font-size: 11.5px; color: var(--ink-3); }
 .topbar-spacer { flex: 1 1 auto; min-width: 8px; }
 .topbar-tools { display: flex; align-items: center; gap: 2px; flex: 0 0 auto; }
+/* Buy Me a Coffee: brand yellow pill on the start page, icon-only elsewhere. */
+.bmc-btn { flex: 0 0 auto; background: #ffdd00; border-color: #ffdd00; color: #1a1a1a; font-weight: 600; }
+.bmc-btn:hover:not(:disabled) { background: #ffe633; border-color: #f0cf00; color: #1a1a1a; }
+.bmc-icon { text-decoration: none; }
+.bmc-icon:hover:not(:disabled) { color: #c9a400; }
 
 .search {
   position: relative;
@@ -1239,6 +1244,8 @@ input[type="range"] { width: 100%; height: 18px; margin: 0; accent-color: var(--
   .ws-btn { padding: 0 8px 0 4px; gap: 6px; }
   .ws-icon { width: 24px; height: 24px; }
   .topbar-tools .icon-btn { width: 30px; }
+  .bmc-btn { width: 32px; padding: 0; }
+  .bmc-btn span { display: none; }
   .start-inner { padding: 20px 16px 40px; }
   .start-hero { padding: 22px 18px; }
   .intel-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
